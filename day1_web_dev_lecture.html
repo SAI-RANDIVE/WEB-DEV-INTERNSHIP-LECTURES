@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 – Intro to Web Dev + Setup | ProAzure Web Internship</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111111;
+    --accent: #1a4fa0;
+    --green: #1a6b3c;
+    --red: #c0392b;
+    --orange: #d35400;
+    --purple: #7d3c98;
+    --gold: #b7950b;
+    --box-border: #ccc;
+    --aside-bg: #f8f6f0;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --tag-bg: #f0f4ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 36px 100px;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .org-name {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    border-bottom: 3px double #111;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 0.88rem;
+    color: #444;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .meta-row span { border-bottom: 1px dashed #aaa; padding-bottom: 2px; }
+
+  /* ── TOC ── */
+  .toc {
+    border: 1px solid var(--box-border);
+    padding: 22px 30px;
+    margin-bottom: 52px;
+    background: var(--aside-bg);
+  }
+  .toc h2 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: #333;
+  }
+  .toc ol { padding-left: 22px; }
+  .toc li { margin: 5px 0; font-size: 0.95rem; }
+  .toc a { color: var(--accent); text-decoration: none; font-family: 'Crimson Pro', serif; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── Section Headers ── */
+  .section-header {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 56px 0 20px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #111;
+    color: var(--accent);
+  }
+  .sub-header {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 34px 0 12px;
+    color: var(--green);
+  }
+  .mini-header {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 22px 0 8px;
+    color: var(--orange);
+  }
+
+  /* ── Paragraphs ── */
+  p { margin-bottom: 14px; }
+
+  /* ── Inline tags ── */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--accent);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1px 8px;
+    border: 1px solid #b8ccf0;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .tag.green { background: #f0fff4; color: var(--green); border-color: #a9d6b8; }
+  .tag.orange { background: #fff8f0; color: var(--orange); border-color: #f0c89a; }
+  .tag.red { background: #fff0f0; color: var(--red); border-color: #f0b8b8; }
+  .tag.purple { background: #f8f0ff; color: var(--purple); border-color: #d4a8f0; }
+  .tag.gold { background: #fffdf0; color: var(--gold); border-color: #e8d888; }
+
+  /* ── Time badge ── */
+  .time-badge {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 2px 10px;
+    border-radius: 2px;
+    margin-right: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: #f4f7ff;
+    padding: 14px 20px;
+    margin: 20px 0;
+    font-size: 0.97rem;
+  }
+  .callout.tip { border-color: var(--green); background: #f0fff4; }
+  .callout.warn { border-color: var(--orange); background: #fff8f0; }
+  .callout.concept { border-color: var(--purple); background: #f8f0ff; }
+  .callout.trend { border-color: var(--gold); background: #fffdf0; }
+  .callout-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: #444;
+  }
+
+  /* ── Code blocks ── */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 0.83rem;
+    line-height: 1.65;
+    padding: 22px 26px;
+    margin: 18px 0;
+    overflow-x: auto;
+    border-radius: 4px;
+    border-left: 4px solid #89b4fa;
+  }
+  pre .comment { color: #6c7086; font-style: italic; }
+  pre .tag-name { color: #89b4fa; }
+  pre .attr { color: #a6e3a1; }
+  pre .value { color: #f38ba8; }
+  pre .text { color: #cdd6f4; }
+  pre .punct { color: #89dceb; }
+  pre .keyword { color: #cba6f7; }
+  pre .string { color: #a6e3a1; }
+  pre .number { color: #fab387; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f0f0f0;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.85em;
+    color: #c0392b;
+  }
+
+  /* ── Definition list ── */
+  .def-list { margin: 14px 0 20px 0; }
+  .def-item { display: flex; gap: 18px; margin-bottom: 10px; align-items: flex-start; }
+  .def-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    background: #111;
+    color: #89b4fa;
+    padding: 3px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+  .def-desc { flex: 1; }
+
+  /* ── Step list ── */
+  .step-list { list-style: none; padding: 0; margin: 14px 0; }
+  .step-list li {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--accent);
+    color: white;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── Analogy block ── */
+  .analogy {
+    border: 1px solid #ddd;
+    padding: 16px 22px;
+    margin: 20px 0;
+    background: #fffef8;
+    font-style: italic;
+    position: relative;
+  }
+  .analogy::before {
+    content: "Analogy";
+    position: absolute;
+    top: -11px;
+    left: 16px;
+    background: #fffef8;
+    padding: 0 8px;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    font-style: normal;
+  }
+
+  /* ── Diagram / visual box ── */
+  .diagram {
+    border: 1px dashed #bbb;
+    padding: 20px 24px;
+    margin: 20px 0;
+    background: #fafafa;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #333;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .diagram-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: #666;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.92rem;
+  }
+  th {
+    background: #111;
+    color: #fff;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    padding: 10px 14px;
+    text-align: left;
+    letter-spacing: 0.04em;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8f8f8; }
+
+  /* ── Homework section ── */
+  .hw-box {
+    border: 2px solid #111;
+    padding: 26px 32px;
+    margin: 48px 0 20px;
+    background: #fffef8;
+  }
+  .hw-box h2 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 8px;
+  }
+  .hw-q {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .hw-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #fff;
+    background: var(--red);
+    padding: 2px 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* ── Footer ── */
+  .doc-footer {
+    margin-top: 72px;
+    border-top: 2px solid #111;
+    padding-top: 18px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { padding: 20px; font-size: 15px; }
+    pre { font-size: 0.72rem; }
+    .section-header { margin-top: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<div class="doc-header">
+  <div class="org-name">ProAzure Software Solutions Limited · Web Development Internship</div>
+  <h1>Day 1 — Intro to Web Dev + Setup</h1>
+  <div class="subtitle">Week 1: HTML Fundamentals + GitHub &nbsp;|&nbsp; Monday, 01 June 2026</div>
+  <div class="meta-row">
+    <span>📅 Date: 01 Jun 2026</span>
+    <span>⏱ Duration: 2 Hours</span>
+    <span>👨‍🏫 Instructor: Sai Randive</span>
+    <span>📞 9175799251</span>
+  </div>
+</div>
+
+<!-- ══════════════ TOC ══════════════ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s0">§0 — Industry Trend Spotlight (5 min)</a></li>
+    <li><a href="#s1">§1 — How the Internet Works</a></li>
+    <li><a href="#s2">§2 — Browsers, Domains & Hosting</a></li>
+    <li><a href="#s3">§3 — Setting Up VS Code</a></li>
+    <li><a href="#s4">§4 — Your First HTML File</a></li>
+    <li><a href="#s5">§5 — Live Coding: Hello World Page</a></li>
+    <li><a href="#s6">§6 — Class Summary & Key Takeaways</a></li>
+    <li><a href="#hw">§7 — Homework / Practice Questions</a></li>
+  </ol>
+</div>
+
+
+<!-- ══════════════ §0: TREND SPOTLIGHT ══════════════ -->
+<div class="section-header" id="s0">§0 &nbsp; Industry Trend Spotlight <span style="font-size:1rem; font-weight:400; color:#666;">— 5 minutes</span></div>
+
+<div class="callout trend">
+  <div class="callout-title">🔥 Today's Trend — AI Tools in Web Development (2026)</div>
+  <p>Start by discussing this with students before diving into content.</p>
+  <p><strong>GitHub Copilot</strong> now writes ~40% of code for developers who use it. Tools like <strong>v0 by Vercel</strong> and <strong>Cursor IDE</strong> generate entire UI components from plain English. Despite this, every AI tool still outputs HTML, CSS, and JavaScript — which means <em>you still need to understand the fundamentals</em> to review, debug, and improve AI-generated code.</p>
+  <p><strong>Ask students:</strong> "Have any of you used ChatGPT or Copilot to write code? What happened when you tried to run it?"</p>
+</div>
+
+<p>The goal of this trend segment is to connect daily work to the real world. Even in 2026, no AI tool replaces a developer who truly understands how the web works. That is exactly what this internship builds.</p>
+
+
+<!-- ══════════════ §1: HOW THE INTERNET WORKS ══════════════ -->
+<div class="section-header" id="s1">§1 &nbsp; How the Internet Works</div>
+
+<div class="callout concept">
+  <div class="callout-title">Core Concept</div>
+  The internet is a global network of computers that communicate by sending and receiving data. Every website you visit follows a strict request-response cycle.
+</div>
+
+<div class="sub-header">1.1 — The Request-Response Cycle</div>
+
+<p>When you type <code>www.google.com</code> and press Enter, a precise sequence of events happens in under 200 milliseconds. Understanding this sequence is the mental model every web developer needs.</p>
+
+<div class="analogy">
+  Think of the internet like a postal system. Your browser is you (the sender). The web server is the recipient. DNS is the address directory that looks up the recipient's physical location. HTTP is the language written on the envelope. The "response" is the letter that comes back.
+</div>
+
+<div class="diagram">  [YOUR BROWSER]                  [THE INTERNET]             [WEB SERVER]
+       │                                                          │
+       │  1. You type: www.proazuresoft.com                       │
+       │  2. Browser asks DNS: "What is the IP for this?"         │
+       │  ─────────────────────────────────────────────────────>  │
+       │  3. DNS replies: "The IP is 104.21.45.22"                │
+       │  <─────────────────────────────────────────────────────  │
+       │  4. Browser sends HTTP Request to 104.21.45.22           │
+       │     GET / HTTP/1.1                                        │
+       │  ─────────────────────────────────────────────────────>  │
+       │  5. Server sends back HTML, CSS, JS files                 │
+       │  <─────────────────────────────────────────────────────  │
+       │  6. Browser reads & renders the page                     │</div>
+<div class="diagram-title">Fig 1.1 — The Request-Response Cycle</div>
+
+<div class="sub-header">1.2 — Key Terms Explained</div>
+
+<div class="def-list">
+  <div class="def-item">
+    <div class="def-term">CLIENT</div>
+    <div class="def-desc">Any device that requests information. Your laptop, phone, or tablet running a browser is a client. The browser is the client software.</div>
+  </div>
+  <div class="def-item">
+    <div class="def-term">SERVER</div>
+    <div class="def-desc">A powerful computer permanently connected to the internet that stores website files and sends them on request. Examples: AWS EC2, Render, Vercel.</div>
+  </div>
+  <div class="def-item">
+    <div class="def-term">DNS</div>
+    <div class="def-desc">Domain Name System — the internet's phone book. Converts human-readable domain names (<code>google.com</code>) into numeric IP addresses (<code>142.250.195.14</code>) that computers understand.</div>
+  </div>
+  <div class="def-item">
+    <div class="def-term">HTTP/HTTPS</div>
+    <div class="def-desc">HyperText Transfer Protocol — the agreed language (protocol) in which browsers and servers communicate. HTTPS is the secure, encrypted version. Always use HTTPS.</div>
+  </div>
+  <div class="def-item">
+    <div class="def-term">IP ADDRESS</div>
+    <div class="def-desc">A unique numeric label assigned to every device on the internet (e.g. <code>192.168.1.1</code>). Like a home address for computers.</div>
+  </div>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">💡 Instructor Tip</div>
+  Open the browser DevTools (F12 → Network tab), go to any website, and show students the actual HTTP requests happening live. This makes the abstract concept concrete immediately. Filter by "Doc" to show the initial HTML response.
+</div>
+
+<div class="sub-header">1.3 — Frontend vs Backend vs Full Stack</div>
+
+<table>
+  <tr><th>Role</th><th>What They Build</th><th>Technologies</th><th>Visible to User?</th></tr>
+  <tr><td><strong>Frontend Developer</strong></td><td>The visual part of the website — what you see and interact with</td><td>HTML, CSS, JavaScript, React</td><td>Yes</td></tr>
+  <tr><td><strong>Backend Developer</strong></td><td>The server logic — databases, APIs, authentication</td><td>Node.js, Express, MongoDB, Python</td><td>No</td></tr>
+  <tr><td><strong>Full Stack Developer</strong></td><td>Both frontend and backend</td><td>All of the above (MERN Stack)</td><td>Both</td></tr>
+</table>
+
+<p>This internship takes you from zero to Full Stack MERN developer in 12 weeks. Today, we start with the very first layer: HTML.</p>
+
+
+<!-- ══════════════ §2: BROWSERS, DOMAINS, HOSTING ══════════════ -->
+<div class="section-header" id="s2">§2 &nbsp; Browsers, Domains &amp; Hosting</div>
+
+<div class="sub-header">2.1 — What a Browser Actually Does</div>
+
+<p>A browser is not just a window to the internet — it is a complex software that does three important jobs:</p>
+
+<ul class="step-list">
+  <li><div class="step-num">1</div><div><strong>Fetches</strong> files from the server using HTTP/HTTPS.</div></li>
+  <li><div class="step-num">2</div><div><strong>Parses</strong> the HTML, CSS, and JavaScript files it receives and builds a visual model called the <strong>DOM (Document Object Model)</strong>.</div></li>
+  <li><div class="step-num">3</div><div><strong>Renders</strong> (paints) pixels on your screen based on that model.</div></li>
+</ul>
+
+<p>Popular browsers in 2026: Chrome (65% market share), Edge, Firefox, Safari. We will use <strong>Google Chrome</strong> for development because its DevTools are the best.</p>
+
+<div class="sub-header">2.2 — What is a Domain Name?</div>
+
+<p>A domain name is the human-friendly address of a website. It has two parts:</p>
+
+<div class="diagram">  proazuresoft   .   com
+  ─────────────    ──────
+  Second-Level     Top-Level
+  Domain (SLD)     Domain (TLD)
+
+  Other examples:
+  amazon          .in        (India-specific)
+  github          .io        (tech / developer community)
+  docs.google     .com       (subdomain: docs)</div>
+
+<p>Domains are rented (not bought) from registrars like <strong>GoDaddy, Namecheap, or Google Domains</strong> — typically ₹700–₹1500/year for a <code>.com</code>.</p>
+
+<div class="sub-header">2.3 — What is Web Hosting?</div>
+
+<p>Hosting is the service that stores your website's files on a server so anyone on the internet can access them 24/7. Types of hosting:</p>
+
+<table>
+  <tr><th>Type</th><th>Best For</th><th>Examples</th><th>Cost</th></tr>
+  <tr><td>Shared Hosting</td><td>Small personal websites</td><td>Hostinger, Bluehost</td><td>₹100–₹300/mo</td></tr>
+  <tr><td>Static Hosting</td><td>HTML/CSS/JS only sites</td><td>GitHub Pages, Netlify, Vercel</td><td>Free tier available</td></tr>
+  <tr><td>Cloud Hosting</td><td>Full-stack apps</td><td>AWS, Google Cloud, Render</td><td>Pay-as-you-go</td></tr>
+</table>
+
+<div class="callout tip">
+  <div class="callout-title">💡 Good News for This Internship</div>
+  We will use <strong>GitHub Pages</strong> (free) for frontend deployments and <strong>Render.com</strong> (free tier) for backend. You will have live, real websites deployed to the internet before this course ends.
+</div>
+
+
+<!-- ══════════════ §3: VS CODE SETUP ══════════════ -->
+<div class="section-header" id="s3">§3 &nbsp; Setting Up VS Code</div>
+
+<div class="callout">
+  <div class="callout-title">📋 Instructor Note</div>
+  Walk through this step-by-step on screen share. Pause at each step and wait for all students to complete before moving on. Budget 20–25 minutes for this section.
+</div>
+
+<div class="sub-header">3.1 — Installing VS Code</div>
+
+<ul class="step-list">
+  <li><div class="step-num">1</div><div>Open browser → go to <code>https://code.visualstudio.com</code></div></li>
+  <li><div class="step-num">2</div><div>Click the big <strong>"Download for Windows"</strong> (or Mac/Linux) button.</div></li>
+  <li><div class="step-num">3</div><div>Run the installer. Accept all defaults. Check <em>"Add to PATH"</em> and <em>"Open with Code"</em> options if on Windows.</div></li>
+  <li><div class="step-num">4</div><div>Launch VS Code. You should see the Welcome tab.</div></li>
+</ul>
+
+<div class="sub-header">3.2 — Essential Extensions to Install</div>
+
+<p>In VS Code, open the Extensions panel: click the square icon on the left sidebar (or press <code>Ctrl+Shift+X</code>). Search for and install these two:</p>
+
+<div class="def-list">
+  <div class="def-item">
+    <div class="def-term">Live Server</div>
+    <div class="def-desc">By <em>Ritwick Dey</em>. Launches a local development server that auto-refreshes your browser every time you save a file. Essential for HTML/CSS development. After installing, you will see "Go Live" in the bottom status bar.</div>
+  </div>
+  <div class="def-item">
+    <div class="def-term">Prettier</div>
+    <div class="def-desc">By <em>Prettier</em>. Automatically formats your code to be clean and consistent whenever you save. Set it as default formatter: <code>Ctrl+Shift+P</code> → "Format Document With" → Prettier.</div>
+  </div>
+</div>
+
+<div class="callout tip">
+  <div class="callout-title">💡 Helpful Shortcuts to Know from Day 1</div>
+  <p><code>Ctrl + S</code> — Save file &nbsp;|&nbsp; <code>Ctrl + /</code> — Comment/uncomment line &nbsp;|&nbsp; <code>Ctrl + Z</code> — Undo</p>
+  <p><code>Alt + Shift + F</code> — Format entire document &nbsp;|&nbsp; <code>!</code> then <code>Tab</code> — HTML boilerplate (Emmet)</p>
+</div>
+
+<div class="sub-header">3.3 — Create Your First Project Folder</div>
+
+<ul class="step-list">
+  <li><div class="step-num">1</div><div>Create a folder on your Desktop named <code>proazure-internship</code>.</div></li>
+  <li><div class="step-num">2</div><div>Inside it, create a subfolder named <code>week1</code>.</div></li>
+  <li><div class="step-num">3</div><div>In VS Code: <strong>File → Open Folder</strong> → select <code>week1</code>.</div></li>
+  <li><div class="step-num">4</div><div>In the Explorer panel (left), click the <strong>New File</strong> icon and name it <code>index.html</code>.</div></li>
+</ul>
+
+<p>Your folder structure should now look like this:</p>
+
+<pre>
+<span class="comment">Desktop/</span>
+<span class="comment">└── proazure-internship/</span>
+<span class="comment">    └── week1/</span>
+<span class="comment">        └── index.html  ← you are here</span>
+</pre>
+
+
+<!-- ══════════════ §4: FIRST HTML FILE ══════════════ -->
+<div class="section-header" id="s4">§4 &nbsp; Your First HTML File</div>
+
+<div class="sub-header">4.1 — What is HTML?</div>
+
+<p><strong>HTML — HyperText Markup Language</strong> — is the skeleton of every webpage. It is not a programming language; it is a <em>markup language</em> that describes the structure and content of a page using <strong>tags</strong>.</p>
+
+<div class="analogy">
+  If a website were a human body: HTML is the skeleton (structure), CSS is the skin and clothing (appearance), and JavaScript is the muscles and nervous system (behaviour).
+</div>
+
+<div class="sub-header">4.2 — HTML Tags: The Basic Syntax</div>
+
+<p>An HTML tag is a keyword wrapped in angle brackets. Most tags come in pairs — an <strong>opening tag</strong> and a <strong>closing tag</strong>:</p>
+
+<pre>
+<span class="comment">&lt;!-- Opening tag + content + closing tag --&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">p</span><span class="punct">&gt;</span><span class="text">This is a paragraph.</span><span class="punct">&lt;/</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+
+<span class="comment">&lt;!-- Self-closing tag (no closing tag needed) --&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">img</span> <span class="attr">src</span><span class="punct">=</span><span class="value">"photo.jpg"</span> <span class="attr">alt</span><span class="punct">=</span><span class="value">"My photo"</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">br</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">hr</span><span class="punct">&gt;</span>
+</pre>
+
+<div class="sub-header">4.3 — The Mandatory HTML Boilerplate</div>
+
+<p>Every valid HTML file must start with this exact structure. In VS Code, you can type <code>!</code> and press <kbd>Tab</kbd> to auto-generate it (Emmet shortcut):</p>
+
+<pre>
+<span class="comment">&lt;!-- This line tells the browser: "This is a modern HTML5 document" --&gt;</span>
+<span class="punct">&lt;!</span><span class="tag-name">DOCTYPE html</span><span class="punct">&gt;</span>
+
+<span class="punct">&lt;</span><span class="tag-name">html</span> <span class="attr">lang</span><span class="punct">=</span><span class="value">"en"</span><span class="punct">&gt;</span>   <span class="comment">&lt;!-- Root element. lang="en" helps screen readers &amp; SEO --&gt;</span>
+
+  <span class="punct">&lt;</span><span class="tag-name">head</span><span class="punct">&gt;</span>           <span class="comment">&lt;!-- Invisible section: metadata, title, CSS links --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">meta</span> <span class="attr">charset</span><span class="punct">=</span><span class="value">"UTF-8"</span><span class="punct">&gt;</span>
+    <span class="comment">&lt;!-- UTF-8 supports all characters including Hindi, emojis, etc. --&gt;</span>
+
+    <span class="punct">&lt;</span><span class="tag-name">meta</span> <span class="attr">name</span><span class="punct">=</span><span class="value">"viewport"</span> <span class="attr">content</span><span class="punct">=</span><span class="value">"width=device-width, initial-scale=1.0"</span><span class="punct">&gt;</span>
+    <span class="comment">&lt;!-- Makes the page work properly on mobile phones --&gt;</span>
+
+    <span class="punct">&lt;</span><span class="tag-name">title</span><span class="punct">&gt;</span><span class="text">My First Webpage</span><span class="punct">&lt;/</span><span class="tag-name">title</span><span class="punct">&gt;</span>
+    <span class="comment">&lt;!-- Text shown on the browser tab --&gt;</span>
+  <span class="punct">&lt;/</span><span class="tag-name">head</span><span class="punct">&gt;</span>
+
+  <span class="punct">&lt;</span><span class="tag-name">body</span><span class="punct">&gt;</span>           <span class="comment">&lt;!-- Everything visible on the page goes here --&gt;</span>
+
+    <span class="comment">&lt;!-- Your content will go here --&gt;</span>
+
+  <span class="punct">&lt;/</span><span class="tag-name">body</span><span class="punct">&gt;</span>
+
+<span class="punct">&lt;/</span><span class="tag-name">html</span><span class="punct">&gt;</span>
+</pre>
+
+<div class="callout warn">
+  <div class="callout-title">⚠️ Common Mistake</div>
+  Many beginners put content inside <code>&lt;head&gt;</code> instead of <code>&lt;body&gt;</code>. Remember: <code>&lt;head&gt;</code> = information <em>about</em> the page (invisible). <code>&lt;body&gt;</code> = the actual content (visible).
+</div>
+
+<div class="sub-header">4.4 — Every Tag Explained</div>
+
+<table>
+  <tr><th>Tag</th><th>Purpose</th><th>Example</th></tr>
+  <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Declares HTML5 document type. Not a tag — a declaration. Must be line 1.</td><td>(no content)</td></tr>
+  <tr><td><code>&lt;html&gt;</code></td><td>Root element. Wraps the entire document.</td><td><code>&lt;html lang="en"&gt;</code></td></tr>
+  <tr><td><code>&lt;head&gt;</code></td><td>Container for metadata. Nothing here is visible on screen.</td><td>Contains title, meta, link tags</td></tr>
+  <tr><td><code>&lt;meta charset&gt;</code></td><td>Character encoding. UTF-8 supports all languages.</td><td><code>&lt;meta charset="UTF-8"&gt;</code></td></tr>
+  <tr><td><code>&lt;meta viewport&gt;</code></td><td>Controls layout on mobile devices. Required for responsive design.</td><td><code>width=device-width</code></td></tr>
+  <tr><td><code>&lt;title&gt;</code></td><td>The text shown on the browser tab and in Google search results.</td><td><code>&lt;title&gt;My Site&lt;/title&gt;</code></td></tr>
+  <tr><td><code>&lt;body&gt;</code></td><td>Everything the user sees and interacts with.</td><td>All visible content</td></tr>
+</table>
+
+
+<!-- ══════════════ §5: LIVE CODING ══════════════ -->
+<div class="section-header" id="s5">§5 &nbsp; Live Coding — Hello World Page</div>
+
+<div class="callout">
+  <div class="callout-title">📋 Instructor Note</div>
+  Type this code live on screen share. Do NOT paste it. Students should type along. Explain every line as you write it. This takes 25–30 minutes. Run Live Server so students see the result update in real time.
+</div>
+
+<div class="sub-header">5.1 — Complete Code for <code>index.html</code></div>
+
+<p>Type this into your <code>index.html</code> file. Right-click the file in VS Code explorer → <strong>"Open with Live Server"</strong> to see it live in the browser.</p>
+
+<pre>
+<span class="punct">&lt;!</span><span class="tag-name">DOCTYPE html</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">html</span> <span class="attr">lang</span><span class="punct">=</span><span class="value">"en"</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">head</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">meta</span> <span class="attr">charset</span><span class="punct">=</span><span class="value">"UTF-8"</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">meta</span> <span class="attr">name</span><span class="punct">=</span><span class="value">"viewport"</span> <span class="attr">content</span><span class="punct">=</span><span class="value">"width=device-width, initial-scale=1.0"</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">title</span><span class="punct">&gt;</span><span class="text">Hello, World!</span><span class="punct">&lt;/</span><span class="tag-name">title</span><span class="punct">&gt;</span>
+<span class="punct">&lt;/</span><span class="tag-name">head</span><span class="punct">&gt;</span>
+<span class="punct">&lt;</span><span class="tag-name">body</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- This is a comment. The browser ignores it. --&gt;</span>
+    <span class="comment">&lt;!-- Use comments to explain your code to yourself or teammates --&gt;</span>
+
+    <span class="comment">&lt;!-- HEADINGS: h1 is the biggest, h6 is the smallest --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">h1</span><span class="punct">&gt;</span><span class="text">Hello, World!</span><span class="punct">&lt;/</span><span class="tag-name">h1</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">h2</span><span class="punct">&gt;</span><span class="text">Welcome to Web Development</span><span class="punct">&lt;/</span><span class="tag-name">h2</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">h3</span><span class="punct">&gt;</span><span class="text">ProAzure Software Solutions</span><span class="punct">&lt;/</span><span class="tag-name">h3</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- PARAGRAPH --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">p</span><span class="punct">&gt;</span><span class="text">
+        This is my very first webpage. I am learning HTML at ProAzure
+        Software Solutions, Kharadi, Pune.
+    </span><span class="punct">&lt;/</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- HORIZONTAL RULE: draws a dividing line --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">hr</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- BOLD and ITALIC text --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+        <span class="text">The web is made of </span><span class="punct">&lt;</span><span class="tag-name">strong</span><span class="punct">&gt;</span><span class="text">HTML</span><span class="punct">&lt;/</span><span class="tag-name">strong</span><span class="punct">&gt;</span><span class="text">, </span>
+        <span class="punct">&lt;</span><span class="tag-name">em</span><span class="punct">&gt;</span><span class="text">CSS</span><span class="punct">&lt;/</span><span class="tag-name">em</span><span class="punct">&gt;</span><span class="text">, and JavaScript.</span>
+    <span class="punct">&lt;/</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- LINE BREAK: forces content to the next line --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+        <span class="text">Line one.</span><span class="punct">&lt;</span><span class="tag-name">br</span><span class="punct">&gt;</span>
+        <span class="text">Line two starts here.</span>
+    <span class="punct">&lt;/</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- LINK: href = destination URL, target opens in new tab --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+        <span class="text">Visit our website: </span>
+        <span class="punct">&lt;</span><span class="tag-name">a</span> <span class="attr">href</span><span class="punct">=</span><span class="value">"https://www.proazuresoft.com"</span> <span class="attr">target</span><span class="punct">=</span><span class="value">"_blank"</span><span class="punct">&gt;</span>
+            <span class="text">ProAzure Software</span>
+        <span class="punct">&lt;/</span><span class="tag-name">a</span><span class="punct">&gt;</span>
+    <span class="punct">&lt;/</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- IMAGE: src = file path or URL, alt = description for screen readers --&gt;</span>
+    <span class="comment">&lt;!-- Using a free placeholder image from the web --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">img</span>
+        <span class="attr">src</span><span class="punct">=</span><span class="value">"https://placehold.co/400x200/1a4fa0/ffffff?text=My+First+Webpage"</span>
+        <span class="attr">alt</span><span class="punct">=</span><span class="value">"A placeholder image for my first webpage"</span>
+        <span class="attr">width</span><span class="punct">=</span><span class="value">"400"</span>
+    <span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- Another horizontal rule before the footer area --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">hr</span><span class="punct">&gt;</span>
+
+    <span class="comment">&lt;!-- Small text --&gt;</span>
+    <span class="punct">&lt;</span><span class="tag-name">p</span><span class="punct">&gt;</span><span class="punct">&lt;</span><span class="tag-name">small</span><span class="punct">&gt;</span><span class="text">© 2026 My First Webpage | Made with ❤️ at ProAzure Internship</span><span class="punct">&lt;/</span><span class="tag-name">small</span><span class="punct">&gt;</span><span class="punct">&lt;/</span><span class="tag-name">p</span><span class="punct">&gt;</span>
+
+<span class="punct">&lt;/</span><span class="tag-name">body</span><span class="punct">&gt;</span>
+<span class="punct">&lt;/</span><span class="tag-name">html</span><span class="punct">&gt;</span>
+</pre>
+
+<div class="sub-header">5.2 — What Each Tag Does (Line by Line)</div>
+
+<table>
+  <tr><th>Tag Used</th><th>What It Produces</th><th>Key Rule</th></tr>
+  <tr><td><code>&lt;h1&gt;</code></td><td>Largest heading on the page</td><td>Use only ONE <code>&lt;h1&gt;</code> per page (SEO best practice)</td></tr>
+  <tr><td><code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code></td><td>Sub-headings, progressively smaller</td><td>Use in order — don't skip from h1 to h4</td></tr>
+  <tr><td><code>&lt;p&gt;</code></td><td>A paragraph of text with spacing above/below</td><td>Never nest <code>&lt;p&gt;</code> inside <code>&lt;p&gt;</code></td></tr>
+  <tr><td><code>&lt;hr&gt;</code></td><td>A horizontal dividing line</td><td>Self-closing. No content inside.</td></tr>
+  <tr><td><code>&lt;strong&gt;</code></td><td>Bold text — also signals importance to SEO</td><td>Prefer over deprecated <code>&lt;b&gt;</code></td></tr>
+  <tr><td><code>&lt;em&gt;</code></td><td>Italic text — signals emphasis</td><td>Prefer over deprecated <code>&lt;i&gt;</code></td></tr>
+  <tr><td><code>&lt;br&gt;</code></td><td>Line break — goes to next line</td><td>Self-closing. Don't use to add spacing (use CSS)</td></tr>
+  <tr><td><code>&lt;a&gt;</code></td><td>A clickable hyperlink</td><td><code>href</code> = destination. <code>target="_blank"</code> = new tab</td></tr>
+  <tr><td><code>&lt;img&gt;</code></td><td>An image</td><td>Always provide <code>alt</code> text — required for accessibility</td></tr>
+  <tr><td><code>&lt;small&gt;</code></td><td>Smaller text, typically for footnotes</td><td>Used for disclaimers, copyright, captions</td></tr>
+</table>
+
+<div class="callout tip">
+  <div class="callout-title">💡 How to Inspect Any Website's HTML</div>
+  On any website, press <strong>F12</strong> (or right-click → Inspect). Go to the <strong>Elements</strong> tab. You can see the raw HTML of any site on the internet. Hover over elements in DevTools and they highlight on the page. This is how professional developers learn from existing websites.
+</div>
+
+<div class="sub-header">5.3 — Save and View Your Page</div>
+
+<ul class="step-list">
+  <li><div class="step-num">1</div><div>Press <code>Ctrl+S</code> to save.</div></li>
+  <li><div class="step-num">2</div><div>If Live Server is running, the browser auto-refreshes. If not, right-click <code>index.html</code> in VS Code Explorer → <strong>"Open with Live Server"</strong>.</div></li>
+  <li><div class="step-num">3</div><div>You should see your page rendered in the browser at <code>http://127.0.0.1:5500/index.html</code>.</div></li>
+</ul>
+
+<div class="callout warn">
+  <div class="callout-title">⚠️ Do NOT Open HTML by Double-Clicking</div>
+  Opening HTML by double-clicking opens it as <code>file:///path/to/file.html</code>. Always use Live Server (<code>http://127.0.0.1:5500</code>) — it mimics how a real web server serves files, which matters later when we add JavaScript and APIs.
+</div>
+
+
+<!-- ══════════════ §6: SUMMARY ══════════════ -->
+<div class="section-header" id="s6">§6 &nbsp; Class Summary &amp; Key Takeaways</div>
+
+<p>Excellent work today. Here is everything covered in this session:</p>
+
+<div class="callout concept">
+  <div class="callout-title">📚 What You Learned Today</div>
+  <p><strong>Concept 1:</strong> The internet works via a client-server model. Browsers send HTTP requests; servers send back HTML/CSS/JS files.</p>
+  <p><strong>Concept 2:</strong> DNS translates domain names to IP addresses. Hosting stores your files on a server so the world can see them.</p>
+  <p><strong>Concept 3:</strong> VS Code with Live Server and Prettier is your development environment. Always use Live Server — never double-click HTML files.</p>
+  <p><strong>Concept 4:</strong> Every HTML page must have <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>. No exceptions.</p>
+  <p><strong>Concept 5:</strong> Tags covered today: <code>h1-h3</code>, <code>p</code>, <code>strong</code>, <code>em</code>, <code>br</code>, <code>hr</code>, <code>a</code>, <code>img</code>, <code>small</code>.</p>
+</div>
+
+<div class="sub-header">Tomorrow's Preview — Day 2</div>
+<p>We will go deeper into HTML tags: all heading levels, anchor tags with advanced attributes, images with proper sizing, and build a complete <strong>Personal Profile Page</strong> from scratch.</p>
+
+
+<!-- ══════════════ HOMEWORK ══════════════ -->
+<div class="hw-box" id="hw">
+  <h2>📝 Homework &amp; Practice Questions — Day 1</h2>
+  <p style="font-style:italic; margin-bottom:20px; color:#555;">Complete before Day 2 (02 June 2026). Push your work to a folder named <code>day1</code> inside your GitHub repository.</p>
+
+  <div class="mini-header">Part A — Setup Verification (Mandatory)</div>
+
+  <div class="hw-q">
+    <div class="hw-num">Q1</div>
+    <div>Install VS Code, the <strong>Live Server</strong> extension, and <strong>Prettier</strong>. Take a screenshot of VS Code open with both extensions showing in the Extensions sidebar. Save it as <code>setup-proof.png</code> in your <code>day1</code> folder.</div>
+  </div>
+  <div class="hw-q">
+    <div class="hw-num">Q2</div>
+    <div>Create the folder structure: <code>proazure-internship/week1/day1/index.html</code>. Open the folder in VS Code and type the full HTML boilerplate <strong>from memory</strong> (do not copy-paste). Save and open with Live Server. The page should display a blank page (no errors in console).</div>
+  </div>
+
+  <div class="mini-header">Part B — Tag Practice (Complete all)</div>
+
+  <div class="hw-q">
+    <div class="hw-num">Q3</div>
+    <div>In your <code>index.html</code>, create a page about yourself. Include all of the following exactly once:
+      <ul style="margin-top:8px; padding-left:22px; line-height:2;">
+        <li>An <code>&lt;h1&gt;</code> with your full name</li>
+        <li>An <code>&lt;h2&gt;</code> saying "About Me"</li>
+        <li>A <code>&lt;p&gt;</code> with 2–3 sentences about yourself</li>
+        <li>A <code>&lt;strong&gt;</code> tag around your city name</li>
+        <li>An <code>&lt;em&gt;</code> tag around your favourite subject or hobby</li>
+        <li>A <code>&lt;br&gt;</code> inside a paragraph</li>
+        <li>An <code>&lt;hr&gt;</code> to divide sections</li>
+        <li>An <code>&lt;a&gt;</code> link to any website you like, opening in a new tab</li>
+        <li>An <code>&lt;img&gt;</code> from <code>https://placehold.co</code> with a descriptive <code>alt</code> attribute and a <code>width</code> of 300</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hw-num">Q4</div>
+    <div>Add an <code>&lt;h2&gt;</code> section titled "My Favourite Websites" and list 3 anchor tags (links) to real websites you visit daily. All must open in a new tab.</div>
+  </div>
+
+  <div class="mini-header">Part C — Thinking Questions (Write answers as HTML comments)</div>
+
+  <div class="hw-q">
+    <div class="hw-num">Q5</div>
+    <div>Inside your HTML file, write an HTML comment (<code>&lt;!-- ... --&gt;</code>) answering this question: <em>"What is the difference between a client and a server? Give one real-world example."</em></div>
+  </div>
+  <div class="hw-q">
+    <div class="hw-num">Q6</div>
+    <div>Write another comment answering: <em>"What does DNS do, and why would the internet not work without it?"</em></div>
+  </div>
+  <div class="hw-q">
+    <div class="hw-num">Q7</div>
+    <div>Write a comment answering: <em>"What is the difference between &lt;strong&gt; and &lt;b&gt;, and why should we prefer &lt;strong&gt;?"</em></div>
+  </div>
+
+  <div class="mini-header">Part D — Bonus Challenge (Optional)</div>
+
+  <div class="hw-q">
+    <div class="hw-num">★</div>
+    <div>Open any real website (e.g., <code>flipkart.com</code>). Press F12 → Elements tab. Find and identify 5 different HTML tags you can spot. Write them in a comment at the bottom of your file with a brief note on what each seems to do on that page.</div>
+  </div>
+
+  <div style="margin-top:24px; padding-top:16px; border-top:1px solid #ccc; font-size:0.92rem; color:#555; font-style:italic;">
+    <strong>Submission:</strong> Bring your completed <code>index.html</code> file to Day 2. Be prepared to share your screen and walk through your code for 2 minutes. The instructor may ask you to explain any line.
+  </div>
+  
+</div>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="doc-footer">
+  <p>ProAzure Software Solutions Limited &nbsp;·&nbsp; Office No. 306, Gera's Imperium Alpha, Kharadi, Pune 411014</p>
+  <p style="margin-top:4px;">Instructor: Sai Randive &nbsp;·&nbsp; 9175799251 &nbsp;·&nbsp; hr@proazuresoft.com</p>
+  <p style="margin-top:8px;">Day 1 of 60 &nbsp;·&nbsp; Week 1: HTML Fundamentals + GitHub &nbsp;·&nbsp; 01 June 2026</p>
+</div>
+
+</body>
+</html>
